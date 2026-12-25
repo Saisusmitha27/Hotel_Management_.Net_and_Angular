@@ -1,6 +1,6 @@
-using HotelManagement.DTOs.Auth;
+using Hotel_Webapi.DTOs.Auth;
 
-namespace HotelManagement.Interfaces;
+namespace Hotel_Webapi.Services.Interfaces;
 
 public interface IAuthService
 {

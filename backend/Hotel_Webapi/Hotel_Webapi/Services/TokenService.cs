@@ -1,11 +1,11 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using HotelManagement.Entities;
-using HotelManagement.Interfaces;
+using Hotel_Webapi.Models;
+using Hotel_Webapi.Services.Interfaces;
 using Microsoft.IdentityModel.Tokens;
 
-namespace HotelManagement.Services;
+namespace Hotel_Webapi.Services;
 
 public class TokenService : ITokenService
 {

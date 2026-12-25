@@ -1,10 +1,10 @@
 using System.Security.Claims;
-using HotelManagement.DTOs.Auth;
-using HotelManagement.Interfaces;
+using Hotel_Webapi.DTOs.Auth;
+using Hotel_Webapi.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace HotelManagement.Controllers;
+namespace Hotel_Webapi.Controllers;
 
 [ApiController]
 [Route("api/auth")]

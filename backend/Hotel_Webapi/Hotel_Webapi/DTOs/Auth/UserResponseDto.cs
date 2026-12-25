@@ -1,6 +1,6 @@
-using HotelManagement.Enums;
+using Hotel_Webapi.Enums;
 
-namespace HotelManagement.DTOs.Auth;
+namespace Hotel_Webapi.DTOs.Auth;
 
 public class UserResponseDto
 {

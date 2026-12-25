@@ -1,6 +1,7 @@
-using HotelManagement.Enums;
+using Hotel_Webapi.Enums;
 
-namespace HotelManagement.Entities;
+
+namespace Hotel_Webapi.Models;
 
 public class User
 {

@@ -1,10 +1,10 @@
 
-using HotelManagement.Entities;
-using HotelManagement.Enums;
+using Hotel_Webapi.Enums;
+using Hotel_Webapi.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace HotelManagement.Data;
+namespace Hotel_Webapi.Data;
 
 public static class AdminSeeder
 {

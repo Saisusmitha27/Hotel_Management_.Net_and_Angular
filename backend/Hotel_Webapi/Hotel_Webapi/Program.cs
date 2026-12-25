@@ -1,8 +1,8 @@
 using System.Text;
-using HotelManagement.Data;
-using HotelManagement.Entities;
-using HotelManagement.Interfaces;
-using HotelManagement.Services;
+using Hotel_Webapi.Data;
+using Hotel_Webapi.Models;
+using Hotel_Webapi.Services;
+using Hotel_Webapi.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

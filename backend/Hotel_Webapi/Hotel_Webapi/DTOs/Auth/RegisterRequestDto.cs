@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace HotelManagement.DTOs.Auth;
+namespace Hotel_Webapi.DTOs.Auth;
 
 public class RegisterRequestDto
 {

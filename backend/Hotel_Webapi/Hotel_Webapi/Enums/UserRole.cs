@@ -1,4 +1,4 @@
-namespace HotelManagement.Enums;
+namespace Hotel_Webapi.Enums;
 
 public enum UserRole
 {

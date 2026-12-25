@@ -1,12 +1,12 @@
-using HotelManagement.Data;
-using HotelManagement.DTOs.Auth;
-using HotelManagement.Entities;
-using HotelManagement.Enums;
-using HotelManagement.Interfaces;
+using Hotel_Webapi.Data;
+using Hotel_Webapi.DTOs.Auth;
+using Hotel_Webapi.Enums;
+using Hotel_Webapi.Models;
+using Hotel_Webapi.Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace HotelManagement.Services;
+namespace Hotel_Webapi.Services;
 
 public class AuthService : IAuthService
 {

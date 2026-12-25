@@ -1,7 +1,7 @@
-﻿using HotelManagement.Entities;
+﻿using Hotel_Webapi.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace HotelManagement.Data;
+namespace Hotel_Webapi.Data;
 
 public class AppDbContext : DbContext
 {

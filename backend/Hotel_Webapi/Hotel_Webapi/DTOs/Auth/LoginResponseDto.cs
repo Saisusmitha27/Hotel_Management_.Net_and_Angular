@@ -1,4 +1,4 @@
-namespace HotelManagement.DTOs.Auth;
+namespace Hotel_Webapi.DTOs.Auth;
 
 public class LoginResponseDto
 {

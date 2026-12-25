@@ -1,6 +1,6 @@
-using HotelManagement.Entities;
+using Hotel_Webapi.Models;
 
-namespace HotelManagement.Interfaces;
+namespace Hotel_Webapi.Services.Interfaces;
 
 public interface ITokenService
 {
