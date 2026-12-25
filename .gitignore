@@ -61,3 +61,7 @@ out-tsc/
 # Logs
 npm-debug.log*
 yarn-debug.log*
+
+**/.angular/
+**/node_modules/
+**/dist/

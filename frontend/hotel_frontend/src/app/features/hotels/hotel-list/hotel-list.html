@@ -1,0 +1,15 @@
+<main class="page-shell">
+  <header class="hero"><span class="eyebrow">STAY · EXPLORE · RELAX</span><h1>Find your perfect stay</h1><p>Discover handpicked hotels for your next journey.</p></header>
+  @if (loading()) { <p>Loading hotels...</p> }
+  @if (error()) { <p class="error">{{ error() }}</p> }
+  <section class="hotel-grid">
+    @for (hotel of hotels(); track hotel.hotelId ?? hotel.name) {
+      <article class="hotel-card"><div class="hotel-placeholder">HOTEL</div><div class="card-content">
+        <h2>{{ hotel.name }}</h2>
+        @if (hotel.city) { <p class="city">{{ hotel.city }}</p> }
+        @if (hotel.address) { <p>{{ hotel.address }}</p> }
+        @if (hotel.description) { <p>{{ hotel.description }}</p> }
+      </div></article>
+    }
+  </section>
+</main>

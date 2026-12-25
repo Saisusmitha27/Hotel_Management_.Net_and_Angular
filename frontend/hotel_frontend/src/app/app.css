@@ -1,0 +1,15 @@
+:host{display:block;min-height:100vh;color:#17213a}
+.page-shell{
+    max-width:1180px;
+    margin:auto;
+    padding:56px 24px
+}
+    .hero{
+        padding:34px 0 42px
+    }
+    .eyebrow{color:#c28b4a;
+        font-size:12px;
+        letter-spacing:3px;
+        font-weight:700}
+        h1{margin:14px 0;
+            font:700 clamp(2.4rem,5vw,4.5rem)/1.05 Georgia,serif}.hero p{color:#697386;font-size:18px}.hotel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}.hotel-card{overflow:hidden;background:#fff;border-radius:18px;box-shadow:0 12px 35px #17213a12}.hotel-placeholder{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#d9b98c,#8e6b4d);color:#fff;font-weight:700;letter-spacing:3px}.hotel-card div:not(.hotel-placeholder){padding:20px}.hotel-card h2{display:inline;margin:0 15px 0 0}.hotel-card p{color:#6e7788;line-height:1.5}.hotel-card .city{color:#c28b4a;font-weight:700}.error{color:#b42318}
