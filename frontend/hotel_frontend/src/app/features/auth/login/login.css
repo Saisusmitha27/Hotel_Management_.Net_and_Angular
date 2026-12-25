@@ -1,0 +1,127 @@
+
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: linear-gradient(135deg, #0b1f38, #193c5b, #294d67);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  padding: 42px 38px;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  border-top: 5px solid #c5a04d;
+  animation: fadeIn 0.6s ease;
+}
+
+.login-card h2 {
+  text-align: center;
+  color: #142d4e;
+  font-size: 29px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.login-card .subtitle {
+  text-align: center;
+  color: #8993a2;
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #26384d;
+  margin-bottom: 9px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px 15px;
+  font-size: 14px;
+  background: #f8fafc;
+  border: 1px solid #dce2ea;
+  border-radius: 9px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  background: #ffffff;
+  border-color: #c5a04d;
+  box-shadow: 0 0 0 4px rgba(197, 160, 77, 0.12);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  background: #142d4e;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  background: #c5a04d;
+  color: #142d4e;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(197, 160, 77, 0.25);
+}
+
+.login-btn:active {
+  transform: translateY(0);
+}
+
+.register-link {
+  display: block;
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+  color: #697586;
+  text-decoration: none;
+}
+
+.register-link a {
+  color: #b38b36;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 32px 24px;
+  }
+}
