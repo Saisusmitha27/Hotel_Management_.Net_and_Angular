@@ -1,19 +1,21 @@
+
 import { Routes } from '@angular/router';
+
+import { HotelList } from './features/hotels/hotel-list/hotel-list';
 
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'login',
-    pathMatch: 'full'
+    component: HotelList
   },
   {
-    path: '',
+    path: 'login',
     loadChildren: () =>
       import('./features/auth/auth.routes')
         .then(m => m.AUTH_ROUTES)
   },
   {
     path: '**',
-    redirectTo: 'login'
+    redirectTo: ''
   }
 ];

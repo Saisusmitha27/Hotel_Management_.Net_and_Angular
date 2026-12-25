@@ -1,8 +1,11 @@
+
 using System.Text;
+
 using Hotel_Webapi.Data;
 using Hotel_Webapi.Models;
 using Hotel_Webapi.Services;
 using Hotel_Webapi.Services.Interfaces;
+
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -17,43 +20,59 @@ namespace Hotel_Webapi
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
+            // 1. Controllers
             builder.Services.AddControllers();
 
-            var jwtKey = builder.Configuration["Jwt:Key"];
+            // 2. Friend's Hotel Management Services
+            builder.Services.AddScoped<IRoomTypeService, RoomTypeService>();
+            builder.Services.AddScoped<IRoomService, RoomService>();
+            builder.Services.AddScoped<IHotelService, HotelService>();
 
-            if (string.IsNullOrWhiteSpace(jwtKey))
-            {
-                throw new InvalidOperationException("JWT signing key is not configured.");
-            }
-
-            builder.Services.AddDbContext<AppDbContext>(options =>
-                options.UseSqlServer(
-                    builder.Configuration.GetConnectionString("DefaultConnection")));
-
+            // 3. Your Authentication Services
             builder.Services.AddScoped<IAuthService, AuthService>();
             builder.Services.AddScoped<ITokenService, TokenService>();
             builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
-            builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            // 4. Database Configuration
+            builder.Services.AddDbContext<AppDbContext>(options =>
+                options.UseSqlServer(
+                    builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            // 5. JWT Configuration
+            var jwtKey = builder.Configuration["Jwt:Key"];
+
+            if (string.IsNullOrWhiteSpace(jwtKey))
+            {
+                throw new InvalidOperationException(
+                    "JWT signing key is not configured.");
+            }
+
+            builder.Services.AddAuthentication(
+                JwtBearerDefaults.AuthenticationScheme)
                 .AddJwtBearer(options =>
                 {
-                    options.TokenValidationParameters = new TokenValidationParameters
-                    {
-                        ValidateIssuer = true,
-                        ValidIssuer = builder.Configuration["Jwt:Issuer"],
-                        ValidateAudience = true,
-                        ValidAudience = builder.Configuration["Jwt:Audience"],
-                        ValidateLifetime = true,
-                        ValidateIssuerSigningKey = true,
-                        IssuerSigningKey = new SymmetricSecurityKey(
-                            Encoding.UTF8.GetBytes(jwtKey)),
-                        ClockSkew = TimeSpan.Zero
-                    };
+                    options.TokenValidationParameters =
+                        new TokenValidationParameters
+                        {
+                            ValidateIssuer = true,
+                            ValidIssuer = builder.Configuration["Jwt:Issuer"],
+
+                            ValidateAudience = true,
+                            ValidAudience = builder.Configuration["Jwt:Audience"],
+
+                            ValidateLifetime = true,
+                            ValidateIssuerSigningKey = true,
+
+                            IssuerSigningKey = new SymmetricSecurityKey(
+                                Encoding.UTF8.GetBytes(jwtKey)),
+
+                            ClockSkew = TimeSpan.Zero
+                        };
                 });
 
             builder.Services.AddAuthorization();
 
+            // 6. CORS Configuration
             builder.Services.AddCors(options =>
             {
                 options.AddPolicy("AngularClient", policy =>
@@ -65,25 +84,33 @@ namespace Hotel_Webapi
                 });
             });
 
+            // 7. Swagger Configuration
+            builder.Services.AddEndpointsApiExplorer();
+
             builder.Services.AddSwaggerGen(options =>
             {
-                options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-                {
-                    Name = "Authorization",
-                    Type = SecuritySchemeType.Http,
-                    Scheme = "Bearer",
-                    BearerFormat = "JWT",
-                    In = ParameterLocation.Header,
-                    Description = "Enter: Bearer {token}"
-                });
+                options.AddSecurityDefinition("Bearer",
+                    new OpenApiSecurityScheme
+                    {
+                        Name = "Authorization",
+                        Type = SecuritySchemeType.Http,
+                        Scheme = "Bearer",
+                        BearerFormat = "JWT",
+                        In = ParameterLocation.Header,
+                        Description = "Enter: Bearer {token}"
+                    });
 
-                options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
-                {
-                    [new OpenApiSecuritySchemeReference("Bearer", document)] = []
-                });
+                options.AddSecurityRequirement(document =>
+                    new OpenApiSecurityRequirement
+                    {
+                        [new OpenApiSecuritySchemeReference(
+                            "Bearer", document)] = []
+                    });
             });
 
             var app = builder.Build();
+
+            // 8. Admin Seeder
             if (app.Environment.IsDevelopment())
             {
                 using var scope = app.Services.CreateScope();
@@ -94,13 +121,14 @@ namespace Hotel_Webapi
                 await AdminSeeder.SeedAsync(context);
             }
 
-            // Configure the HTTP request pipeline.
+            // 9. Swagger UI
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
 
+            // 10. Middleware Pipeline
             app.UseHttpsRedirection();
 
             app.UseCors("AngularClient");
@@ -109,7 +137,7 @@ namespace Hotel_Webapi
 
             app.UseAuthorization();
 
-
+            // 11. Map Controllers
             app.MapControllers();
 
             app.Run();
